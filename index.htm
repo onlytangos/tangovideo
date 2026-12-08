@@ -1000,7 +1000,7 @@ document.addEventListener('input', e => {
     el.hidden = !!q && ![v.nombre, v.info, v.titulo, v.canal, v.country, v.cat, v.year].join(' ').toLowerCase().includes(q);
   });
 });
-/* en GitHub las listas van cifradas (cmd.publicar/cifra.py: datos.cifrados.js, AES-GCM): se descifran
+/* en GitHub las listas van cifradas (SC/publicar/cifra.py: datos.cifrados.js, AES-GCM): se descifran
    con la clave de la url, show/#k=<clave>; como el # cambia al navegar, la clave se guarda en el
    navegador. En local, sin cifrar: los ficheros de listas/ */
 async function descifra(){
