@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<!-- favicon en svg (2026-11-27, el usuario: "favicon con svg", "para todas las app y con todas las paginas que abren desde panal") --><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%23ffd500'/><text x='8' y='13' font-family='Arial,Helvetica,sans-serif' font-size='13' font-weight='bold' text-anchor='middle' fill='%23000'>V</text></svg>">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%23ffd500'/><text x='8' y='13' font-family='Arial,Helvetica,sans-serif' font-size='13' font-weight='bold' text-anchor='middle' fill='%23000'>V</text></svg>">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TV</title>
@@ -14,7 +14,7 @@
   --gv:#D9B05A; --oro:#D9473F; --van:#5B8FD6; --con:#3FB39E;
   --off:#28221E; --dec:#3A322C; --gold:#382620;
   --side:260px;
-  --rail:56px;   /* el menú plegado: la franja con el botón y los iconos */
+  --rail:56px;
   --list:14px;
 }
 *{box-sizing:border-box}
@@ -22,10 +22,9 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,syste
 a{color:var(--gv)} a:hover{color:#F0D08A}
 button{font:inherit;color:inherit}
 
-/* ---------- layout ---------- */
 .side{position:fixed;inset:0 auto 0 0;width:var(--side);background:var(--panel);border-right:1px solid var(--line);
   display:flex;flex-direction:column;transition:width .25s ease;z-index:20;overflow:hidden}
-.side-head{display:flex;align-items:center;gap:12px;padding:12px;min-height:65px;border-bottom:1px solid var(--line)}   /* (65: la altura de la barra) */
+.side-head{display:flex;align-items:center;gap:12px;padding:12px;min-height:65px;border-bottom:1px solid var(--line)}
 .brand{font-family:'Playfair Display',Georgia,serif;font-size:22px;line-height:1.1}
 .brand small{display:block;font-family:Inter,sans-serif;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gv);margin-bottom:4px}
 .nav{display:flex;flex-direction:column;padding:8px 8px;gap:1px;overflow-y:auto;min-height:0}
@@ -38,9 +37,7 @@ button{font:inherit;color:inherit}
 .side-foot{margin-top:auto;padding:10px 16px;font-size:11px;color:var(--dim);line-height:1.5;border-top:1px solid var(--line)}
 
 .main{margin-left:var(--side);transition:margin .25s ease;min-height:100vh}
-/* el menú plegado (2026-12-02, el usuario: «el boton debe estar en el panel, no flotando»): no se va, queda la franja (--rail)
-   con el botón, en su sitio, y los iconos de las secciones; en pantalla ancha, al plegarlo; en el móvil, siempre que no esté abierto
-   (abierto, entero encima del contenido) */
+
 @media (min-width: 901px){
   body.collapsed .side{width:var(--rail)}
   body.collapsed .main{margin-left:var(--rail)}
@@ -54,9 +51,7 @@ button{font:inherit;color:inherit}
 .topbar .t{font-size:14px;color:var(--mute)}
 .topbar .info{margin-left:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:pre;font-size:13px;color:var(--mute)}
 .topbar .info.mal{color:#e0705a}
-/* abrir y cerrar el menú, al estilo de Claude web (2026-12-02, el usuario: «el boton de abrir y cerrar estilo claude web»; el
-   icono del panel, el de app.tg; «icono abrir cerrar, blanco sobre negro, queda en el mismo sitio», «el boton debe estar en el
-   panel, no flotando»): un solo botón, el primero de la cabecera del menú; plegado, en la franja, en el mismo sitio */
+
 .icoPanel{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 .bIcono{flex:none;display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;border-radius:8px;background:none;color:var(--mute);cursor:pointer}
 .bIcono:hover{background:rgba(242,235,224,.08);color:var(--ink)}
@@ -72,7 +67,6 @@ h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(24px,2.6vw,36px)
 .lead{color:var(--mute);font-size:14px;line-height:1.45;max-width:780px;margin:0 0 14px}
 .note{font-size:12px;color:var(--dim);line-height:1.5;margin-top:12px;max-width:900px}
 
-/* ---------- cronología ---------- */
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 12px;font-size:12px;color:var(--mute)}
 .legend span{display:inline-flex;align-items:center;gap:8px}
 .sw{width:18px;height:12px;border-radius:2px;display:inline-block}
@@ -90,10 +84,10 @@ h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(24px,2.6vw,36px)
   background:linear-gradient(to right, var(--dec) 1px, transparent 1px) 0 0 / calc(100% * 10 / 127) 100% repeat-x, var(--off)}
 .band{position:absolute;top:0;bottom:0;background:var(--gold)}
 .bar{position:absolute;top:0;bottom:0;border-radius:2px;cursor:pointer}
-.bar::after{content:'';position:absolute;inset:-5px 0}   /* más alto para pulsar */
+.bar::after{content:'';position:absolute;inset:-5px 0}
 .bar:hover,.bar:focus-visible{filter:brightness(1.25);outline:none}
-.bar.e+.bar.e{border-left:2px solid var(--off)}          /* las etapas de una orquesta */
-.bar.on{box-shadow:0 0 0 2px var(--ink)}                 /* la que suena */
+.bar.e+.bar.e{border-left:2px solid var(--off)}
+.bar.on{box-shadow:0 0 0 2px var(--ink)}
 .axis{position:relative;height:16px}
 .axis span{position:absolute;top:0;font-size:10px;color:var(--mute);transform:translateX(-1px)}
 .k-off{background:var(--off)} .k-dec{background:var(--dec)} .k-gold{background:var(--gold)}
@@ -101,7 +95,6 @@ h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(24px,2.6vw,36px)
 .ax{position:relative;height:16px}
 .ax span{position:absolute;left:0;font-size:10px;color:var(--mute)}
 
-/* ---------- tabla orquestas ---------- */
 .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .seg button{background:transparent;border:0;padding:8px 12px;min-height:38px;cursor:pointer;color:var(--mute);font-size:14px}
@@ -134,7 +127,6 @@ td .sub{display:block;color:var(--dim);font-size:13px;margin-top:2px}
 .icos{display:flex;gap:4px;flex-wrap:wrap}
 .none{color:var(--dim)}
 
-/* ---------- listas: el detalle del vídeo que suena, debajo del player ---------- */
 .detalle{grid-area:det;min-height:0;overflow-y:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px 12px;display:flex;flex-direction:column;gap:4px}
 .detalle .top{display:flex;gap:12px;font-size:12px;font-weight:600;color:var(--gv);font-variant-numeric:tabular-nums}
 .detalle .top span+span{font-weight:400;color:var(--dim)}
@@ -147,26 +139,22 @@ td .sub{display:block;color:var(--dim);font-size:13px;margin-top:2px}
 .pill:hover{border-color:var(--gv);color:var(--gv)}
 .pill.off{color:var(--dim);border-style:dashed}
 
-/* ---------- campeones: player + lista ---------- */
 .champs:not([hidden]){display:flex;flex-direction:column;height:calc(100dvh - 65px)}
 .champs{max-width:none}
 .champs .lead{max-width:none}
-/* tres zonas (2026-12-10, el usuario: «dividimos en tres zonas video, debajo detalle y listado»): el vídeo, arriba a la
-   izquierda; el detalle, debajo; el listado, a la derecha, de arriba abajo. El vídeo, tan ancho como quepa dejando al
-   detalle al menos 170px (100cqh: el alto de .split; 44px el mando, 14px el hueco) */
+
 .split{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) clamp(220px,30vw,420px);grid-template-rows:auto minmax(0,1fr);
   grid-template-areas:"player col" "det col";gap:14px;container-type:size}
 .player{grid-area:player;min-height:0;display:flex;flex-direction:column;width:min(100%,max(240px,(100cqh - 228px) * 16 / 9))}
 .frame{width:100%;aspect-ratio:16/9;background:#000;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex:none;display:grid;place-items:center}
 .frame iframe{width:100%;height:100%;border:0;display:block}
-/* el player de YouTube, más alto que el marco: el vídeo queda centrado y entero, y lo que YouTube pinta
-   arriba (título, gris) y abajo (más vídeos, logo) cae fuera del marco, que lo recorta */
+
 .frame iframe{position:absolute;left:0;top:calc(-1 * var(--sobra));height:calc(100% + 2 * var(--sobra))}
 .frame{--sobra:140px}
-/* la tapa sobre el player (el ratón no llega a YouTube) y los controles de debajo */
+
 .frame{position:relative}
 .frame .tapa{position:absolute;inset:0;cursor:pointer;display:grid;place-items:center}
-/* mientras no suena (cargando, en pausa, al acabar), la foto del vídeo tapa lo que YouTube enseña */
+
 .frame .tapa.cubre{background:#000 var(--poster) center/cover no-repeat}
 .frame .tapa .bplay{display:none;width:64px;height:64px;border-radius:50%;background:rgba(22,18,15,.75);color:#fff;place-items:center}
 .frame .tapa.cubre .bplay{display:grid}
@@ -184,7 +172,7 @@ td .sub{display:block;color:var(--dim);font-size:13px;margin-top:2px}
 .poster .play{position:relative;width:64px;height:64px;border-radius:50%;background:#D93A3A;display:grid;place-items:center}
 .poster .hint{position:absolute;left:0;right:0;bottom:0;padding:8px 12px;background:rgba(22,18,15,.85);font-size:13px;color:var(--mute)}
 .poster:hover img{opacity:.85}
-/* el listado: una línea por vídeo (el año, si lo hay; el nombre; la duración); lo demás, en el detalle. Pulsarla la pone en el player */
+
 .list{min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:1px;padding:4px;border:1px solid var(--line);border-radius:10px}
 .list .it{display:flex;align-items:baseline;gap:8px;padding:5px 8px;border-radius:7px;cursor:pointer;font-size:var(--list);line-height:1.3;white-space:nowrap;color:var(--mute)}
 .list .it[hidden]{display:none}
@@ -203,10 +191,9 @@ td .sub{display:block;color:var(--dim);font-size:13px;margin-top:2px}
 .filter{min-height:34px;padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-size:13px}
 .champs .lead{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 
-/* ---------- audio de la cronología: el mando de abajo; el player de YouTube, invisible, encima de él ---------- */
 .audio{position:fixed;right:16px;bottom:16px;z-index:30;display:flex;align-items:center;gap:10px;width:min(460px,calc(100vw - 32px));padding:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
 .audio[hidden],.audio .mb[hidden]{display:none}
-body.aud .main{padding-bottom:76px}   /* lo de abajo no queda tapado por el mando */
+body.aud .main{padding-bottom:76px}
 .audio .txt{min-width:0;flex:1;font-size:13px;line-height:1.35}
 .audio .txt b,.audio .txt span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .audio .txt b{font-weight:500}
@@ -215,7 +202,6 @@ body.aud .main{padding-bottom:76px}   /* lo de abajo no queda tapado por el mand
 .audio .yt{position:absolute;right:0;bottom:0;width:200px;height:200px;opacity:0;pointer-events:none;z-index:-1}
 .audio .yt iframe{width:100%;height:100%;border:0}
 
-/* ---------- ritmos: el árbol de círculos (svg, se pinta al ancho de #rt) y las células ---------- */
 .rt{width:100%;max-width:900px}
 .rt svg{display:block}
 .rt text{font-family:Inter,system-ui,sans-serif;text-anchor:middle;pointer-events:none}
@@ -252,13 +238,12 @@ body.aud .main{padding-bottom:76px}   /* lo de abajo no queda tapado por el mand
   body.open .scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:15}
   section{padding:16px 12px 28px}
 }
-/* el móvil: sin el detalle, y el listado debajo del vídeo (a media pantalla, las tres zonas) */
+
 @media (max-width: 640px){
   .champs:not([hidden]){height:auto}
   .split{container-type:normal;grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"player" "col"}
   .detalle{display:none}
-  /* el player fijo con su panel debajo: todo el ancho (también el padding de la sección) y un poco
-     por encima y por debajo, para que no se vea pasar el listado */
+
   .player{width:auto;position:sticky;top:65px;z-index:5;background:var(--bg);margin:0 -12px;padding:0 12px 10px;box-shadow:0 -12px 0 var(--bg)}
   .list{overflow:visible}
   .col{min-height:auto}
@@ -382,12 +367,9 @@ body.aud .main{padding-bottom:76px}   /* lo de abajo no queda tapado por el mand
 </div>
 
 <script src="datos.cifrados.js"></script>
-<script>
-
-const $ = s => document.querySelector(s);
+<script>const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-/* ---- menú plegable ---- */
 const mq = window.matchMedia('(max-width: 900px)');
 function toggleMenu(){
   if (mq.matches) document.body.classList.toggle('open');
@@ -396,14 +378,9 @@ function toggleMenu(){
 $('#menuBtn').onclick = toggleMenu;
 $('#scrim').onclick = () => document.body.classList.remove('open');
 
-/* ---- actualizar (2026-12-02, el usuario: «add en run.htm un boton de actualizar», «elimina index.sh, usamos el boton
-   actualizar»): lo que hacía app.tv/index.sh 2. Solo servida por el servidor de tangoinfo (cmd.review/review.py, puerto
-   8770): POST /actualizar lanza sincronizar.py, sin OAuth («solo usar la cuenta abierta»): las orquestas, los manuales y
-   las listas de la cuenta abierta en Brave (YouTube manda), e index.js. Al final, la página otra vez */
 const UPD = $('#updBtn'), INFO = $('#updInfo');
 UPD.hidden = !(location.hostname === 'localhost' && location.port === '8770');
-/* el progreso, en la barra (sin ventanas: el usuario, «no pongas popup»): la última línea de sincronizar.py según sale; toda la
-   salida, en su title; al final, «✓ hecho» y la página otra vez, o el error, en rojo */
+
 function info(txt, mal){
   const ls = txt.trim().split('\n');
   INFO.textContent = ls[ls.length - 1] || '';
@@ -428,7 +405,7 @@ UPD.onclick = async () => {
     info(txt + '\n✓ hecho: recargando…');
     setTimeout(() => location.reload(), 1200);
   } catch (e) {
-    info(e instanceof TypeError   // (fetch sin respuesta: el servidor de tangoinfo, parado)
+    info(e instanceof TypeError
       ? '⊘ el servidor de tangoinfo (puerto 8770) no está: abre la página otra vez con tangoinfo/index.sh k'
       : '⊘ ' + e.message, true);
   } finally {
@@ -436,7 +413,6 @@ UPD.onclick = async () => {
   }
 };
 
-/* ---- navegación ---- */
 function show(id){
   if (!document.getElementById('s-' + id)) id = 'cronologia';
   document.querySelectorAll('section').forEach(s => s.hidden = s.id !== 's-' + id);
@@ -451,8 +427,6 @@ show(location.hash.slice(1));
 
 const ytOrq = n => 'https://www.youtube.com/results?search_query=' + encodeURIComponent((/^(orquesta|sexteto|color tango)/i.test(n) ? n : 'orquesta ' + n) + ' tango');
 
-/* ---- cronología: las orquestas de listas/orquestas.js (desde, hasta, era); cada barra suena (solo el audio)
-   el vídeo de la orquesta; con etapas (desde, hasta, nombre, vid), la barra va partida y cada trozo suena el suyo ---- */
 let ORQS = [];
 function pintaCronologia(orq){
   const Y0 = 1900, Y1 = 2026, N = Y1 - Y0 + 1;
@@ -473,9 +447,8 @@ function pintaCronologia(orq){
   $('#n-cron').textContent = orq.length;
 }
 const AVISO_LOCAL = 'Opened as a local file: open it with tangoinfo/index.sh k to hear it here';
-/* el audio, en el mando de abajo (#audio): el de una barra, con el player de YouTube invisible; el de un ritmo, con
-   <audio> (un mp3 directo: suena también como fichero). La misma barra o el mismo ritmo otra vez, pausa o sigue */
-let AUD = null;   // {el: la barra, info: lo que cuenta el player} o {rit: el ritmo, au: true}
+
+let AUD = null;
 const AU = $('#audio audio');
 function sonar(bar){
   if (AUD && AUD.el === bar) return pulsaAudio('play');
@@ -487,7 +460,7 @@ function sonar(bar){
   A.querySelector('b').textContent = o.nombre + ' · ' + x.desde + '–' + (x.hasta >= 2026 ? 'now' : x.hasta) + (e ? ' · ' + e.nombre : '');
   A.hidden = false;
   document.body.classList.add('aud');
-  /* sin vídeo, o como fichero sin el servidor (YouTube no suena en file://, error 153): solo el aviso */
+
   const aviso = !x.vid ? 'No example yet' : LOCAL ? AVISO_LOCAL : '';
   A.querySelector('.txt span').textContent = aviso || x.titulo || '';
   A.querySelector('[data-a="play"]').hidden = !!aviso;
@@ -496,15 +469,14 @@ function sonar(bar){
   ponYT(x.vid);
   pintaAudio();
 }
-/* el player de YouTube, invisible, en el mando; sus estados llegan por mensajes (ver 'message') */
+
 function ponYT(vid){
   $('#audio .yt').innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + esc(vid) + '?autoplay=1&controls=0&disablekb=1&fs=0&iv_load_policy=3&playsinline=1&rel=0&enablejsapi=1&origin=' + encodeURIComponent(location.origin) + '" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" tabindex="-1" aria-hidden="true"></iframe>';
   const f = $('#audio iframe');
   f.addEventListener('load', () => [0, 500, 1500, 3000].forEach(t => setTimeout(() =>
     f.contentWindow && f.contentWindow.postMessage(JSON.stringify({event: 'listening', id: 'audio', channel: 'widget'}), '*'), t)));
 }
-/* un ritmo: su ejemplo (REJ), un mp3 con <audio> o un vídeo de YouTube con su player. Como fichero (YouTube no suena
-   en file://), el vídeo, de su copia en audio/ (ver REJ), también con <audio> */
+
 function sonarRitmo(i){
   if (AUD && AUD.rit === i) return pulsaAudio('play');
   const r = RIT[i], ej = REJ[r.n], yt = !ej[1].includes('/') && !LOCAL;
@@ -547,15 +519,12 @@ function paraAudio(){
 }
 ['play', 'pause', 'playing', 'waiting', 'timeupdate', 'loadedmetadata'].forEach(t => AU.addEventListener(t, () => AUD && AUD.au && pintaAudio()));
 AU.addEventListener('ended', () => AUD && AUD.au && paraAudio());
-AU.addEventListener('error', () => {   // sin red, o el fichero ya no está: el aviso, en la barra
+AU.addEventListener('error', () => {
   if (!AUD || !AUD.au || !AU.getAttribute('src')) return;
   $('#audio .txt span').textContent = 'Could not load the example';
   $('#audio [data-a="play"]').hidden = true;
 });
 
-/* ---- ritmos: el árbol de los tres ritmos de la milonga (tango, milonga, vals) y sus ancestros. r: de dónde
-   (af África, eu Europa, cu Cuba, rp Río de la Plata); a–b: los años (aproximados; 2026, hasta hoy); de: los
-   padres, por nombre; baile: se baila hoy; d: los años, como se escriben ---- */
 const RIT = [
   {n: 'African rhythms', r: 'af', a: 1650, b: 2026, d: '1600s–now', y: '1600s',
    t: 'Rhythms of the enslaved Africans, mostly Bantu and West African, taken to Cuba and the Río de la Plata. They brought the tresillo, the 3‑3‑2 cell under habanera and milonga.'},
@@ -594,11 +563,7 @@ const RIT = [
 ];
 const RCOL = {af: '--con', eu: '--van', cu: '--gv', rp: '--oro'};
 const RREG = {af: 'Africa', eu: 'Europe', cu: 'Cuba', rp: 'Río de la Plata'};
-/* un ejemplo de cada ritmo: [qué es, el mp3 o el id del vídeo de YouTube, su página, la fuente]. Los ancestros, con
-   grabaciones de dominio público o con licencia libre de Wikimedia Commons (su mp3, la conversión que hace Commons) o de
-   Internet Archive, para <audio>; los que se bailan hoy y los que no tienen una libre, con YouTube: orquestas de hoy.
-   De estos, una copia del audio en audio/<nombre>.m4a (yt-dlp -f 'bestaudio[ext=m4a]' -o 'audio/tango-vals.%(ext)s' <url>),
-   para cuando se abre como fichero: no se publica (run.sh sube solo index.htm y los datos) */
+
 const WC = 'https://upload.wikimedia.org/wikipedia/commons/transcoded/', WP = 'https://commons.wikimedia.org/wiki/File:', IA = 'https://archive.org/', YT = 'https://www.youtube.com/watch?v=';
 const REJ = {
   'African rhythms': ['Ritual dance after the hunt, Ogooué, Gabon (field recording, 1948)', IA + 'download/07Bam109DongboSoChantDeSocieteSecrete/11_bam110_danse_rituelle_apres_la_chasse.mp3', IA + 'details/07Bam109DongboSoChantDeSocieteSecrete', 'Internet Archive · CC0'],
@@ -620,16 +585,14 @@ const REJ = {
   'Tango vals': ['“Romance de barrio”, Quinteto Beltango with Lucas Boock (2026)', 'oWtwu3KMvCo', YT + 'oWtwu3KMvCo', 'YouTube · Quinteto Beltango']
 };
 RIT.forEach(r => r.hijos = []);
-RIT.forEach((r, i) => {   // los padres, el más reciente primero (su línea, la más cercana a la barra)
+RIT.forEach((r, i) => {
   r.par = (r.de || []).map(n => RIT.findIndex(x => x.n === n)).sort((p, q) => RIT[q].a - RIT[p].a);
   r.par.forEach(p => RIT[p].hijos.push(i));
 });
 $('#n-rit').textContent = RIT.length;
 const anios = r => r.d || r.a + '–' + (r.b >= 2026 ? 'now' : r.b);
 const linaje = (i, k, s = new Set([i])) => { for (const j of RIT[i][k]) if (!s.has(j)) { s.add(j); linaje(j, k, s); } return s; };
-/* el árbol: cada ritmo, un círculo en RPOS[nombre] = [calle (0–4, de izquierda a derecha), fila (la época, de
-   arriba abajo)]; un padre, en una fila de encima o en la misma. De cada padre baja una curva a su hijo; en la misma
-   fila (la de abajo: los que se bailan hoy, juntos), un arco por debajo */
+
 const RPOS = {
   'Country dance': [0, 0], 'African rhythms': [1, 0],
   'Contredanse': [0, 1], 'Ländler': [4, 1],
@@ -641,23 +604,23 @@ const RPOS = {
 const RCORTE = {Contredanse: ['Contre-', 'danse'], Contradanza: ['Contra-', 'danza']};
 const lineasRitmo = n => RCORTE[n] || (n.length > 10 && n.includes(' ') ? [n.slice(0, n.lastIndexOf(' ')), n.slice(n.lastIndexOf(' ') + 1)] : [n]);
 let RT_W = 0, rtSel = null;
-/* se pinta al ancho de #rt (en el móvil, todo más pequeño): al verse la sección y al cambiar de ancho (ResizeObserver) */
+
 function pintaRitmos(){
   const box = $('#rt'), W = box.clientWidth;
   if (!W || W === RT_W) return;
   RT_W = W;
   const f = v => Math.round(v * 10) / 10;
   const M = W < 500 ? 36 : 46, CW = (W - 2 * M) / 4, k = Math.max(.72, Math.min(1, CW / 150));
-  const FIL = Math.max(...RIT.map(r => RPOS[r.n][1]));   // la última fila
-  const RH = Math.round(96 * k), TOP = Math.round(48 * k), H = TOP + FIL * RH + Math.round(112 * k);   // abajo, sitio para los arcos
+  const FIL = Math.max(...RIT.map(r => RPOS[r.n][1]));
+  const RH = Math.round(96 * k), TOP = Math.round(48 * k), H = TOP + FIL * RH + Math.round(112 * k);
   const fn = Math.max(9.5, 11.5 * k), fa = Math.max(8.5, 10 * k), lh = Math.max(11, 13 * k);
   const X = i => M + RPOS[RIT[i].n][0] * CW, Y = i => TOP + RPOS[RIT[i].n][1] * RH, R = i => (RIT[i].baile ? 38 : 32) * k;
   let lineas = '', nodos = '';
   RIT.forEach((r, i) => {
     const x = X(i), y = Y(i), rr = R(i), col = 'var(' + RCOL[r.r] + ')';
-    r.par.forEach(p => {   // sale del borde del padre y entra en el del hijo, cada uno mirando al otro; en S si hay altura
+    r.par.forEach(p => {
       const x1 = X(p), y1 = Y(p), dx = x - x1, dy = y - y1, l = Math.hypot(dx, dy);
-      if (!dy) {   // en la misma fila: un arco por debajo, de la parte de abajo de uno a la del otro (más hondo cuanto más lejos)
+      if (!dy) {
         const sg = Math.sign(dx), c = Math.cos(.7), sn = Math.sin(.7), b = Math.min(.16 * Math.abs(dx) + 16 * k, 100 * k);
         const sx = x1 + sg * sn * R(p), sy = y1 + c * R(p), ex = x - sg * sn * rr, ey = y + c * rr;
         lineas += '<path class="rt-l" data-a="' + p + '" data-d="' + i + '" style="stroke:var(' + RCOL[RIT[p].r] + ')" d="M' + f(sx) + ' ' + f(sy) +
@@ -668,7 +631,7 @@ function pintaRitmos(){
       lineas += '<path class="rt-l" data-a="' + p + '" data-d="' + i + '" style="stroke:var(' + RCOL[RIT[p].r] + ')" d="M' + f(sx) + ' ' + f(sy) +
         'C' + f(sx) + ' ' + f(sy + m) + ' ' + f(ex) + ' ' + f(ey - m) + ' ' + f(ex) + ' ' + f(ey) + '"/>';
     });
-    const ls = lineasRitmo(r.n), y0 = y - ls.length * lh / 2 + 3.5 * k;   // el nombre (1 o 2 líneas) y el año, centrados
+    const ls = lineasRitmo(r.n), y0 = y - ls.length * lh / 2 + 3.5 * k;
     nodos += '<g data-i="' + i + '" tabindex="0" role="button" aria-label="' + esc(r.n) + ': play an example' + '">' +
       (r.baile ? '<circle class="rt-o" cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(rr + 5 * k) + '" style="stroke:' + col + '"/>' : '') +
       '<circle class="rt-c" cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(rr) + '" style="fill:color-mix(in srgb,' + col + ' ' + (r.baile ? 38 : 20) + '%,var(--bg));stroke:' + col + '"/>' +
@@ -678,7 +641,7 @@ function pintaRitmos(){
   box.innerHTML = '<svg width="' + W + '" height="' + H + '" role="img" aria-label="Family tree of the tango rhythms">' + lineas + nodos + '</svg>';
   marcaRitmo(rtSel);
 }
-/* un ritmo: sus ancestros y descendientes, y las líneas entre ellos; los demás, apagados */
+
 function marcaRitmo(i){
   const box = $('#rt');
   if (i == null) {
@@ -705,14 +668,14 @@ $('#rt').addEventListener('pointerleave', () => marcaRitmo(rtSel));
 $('#rt').addEventListener('click', e => {
   if (e.target.closest('a')) return;
   const g = e.target.closest('[data-i]');
-  rtSel = g ? +g.dataset.i : null;   // el mismo otra vez: pausa o sigue (sonarRitmo); fuera de los círculos, ninguno
+  rtSel = g ? +g.dataset.i : null;
   marcaRitmo(rtSel);
   if (g) sonarRitmo(rtSel);
 });
 $('#rt').addEventListener('focusin', e => { const g = e.target.closest('[data-i]'); if (g) marcaRitmo(+g.dataset.i); });
 $('#rt').addEventListener('focusout', () => marcaRitmo(rtSel));
 new ResizeObserver(pintaRitmos).observe($('#rt'));
-/* las células: X fuerte, x débil, . silencio; c, los tiempos debajo */
+
 const CELDAS = [
   {n: 'Habanera', m: '2/4', p: 'X..xX.x.', c: '1...2...', r: 'cu'},
   {n: 'Milonga', m: '2/4 · tresillo 3‑3‑2', p: 'X..X..X.', c: '1...2...', r: 'rp'},
@@ -726,8 +689,7 @@ $('#cells').innerHTML = CELDAS.map(c => {
     '<div class="cnt" style="' + cols + '">' + [...c.c].map(s => '<span>' + (s === '.' ? '' : s) + '</span>').join('') + '</div></div>';
 }).join('');
 
-/* ---- orquestas ---- */
-let ORQ = [];   /* listas/orquestas-live.js (region: ar o mundo) */
+let ORQ = [];
 let region = 'all', sortKey = 'founded', sortDir = 1;
 const SVG_FB = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.2c2.4-.3 4.1 1.2 4.6 4"/></svg>';
 const SVG_WEB = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg>';
@@ -775,7 +737,6 @@ function pintaOrquestas(orq){
   renderOrq();
 }
 
-/* ---- listas de vídeos: listas/index.js dice qué ficheros cargar; cada uno llama a lista({...}) ---- */
 var LISTAS = [], LMAP = {};
 function lista(L){ LISTAS.push(L); }
 const ICON = {
@@ -787,7 +748,7 @@ const ICON = {
 };
 const dur =n => n == null ? '' : Math.floor(n / 60) + ':' + String(n % 60).padStart(2, '0');
 const ytWatch = v => v.vid ? 'https://www.youtube.com/watch?v=' + encodeURIComponent(v.vid) : ytq(v);
-/* los iconos del detalle: el vídeo en YouTube, las imágenes de la pareja, Facebook y web */
+
 function links(v){
   return '<div class="links"><div class="icos">' +
     '<a class="ico yt" href="' + esc(ytWatch(v)) + '" target="_blank" rel="noopener" aria-label="' + (v.vid ? 'Watch on YouTube' : 'Search on YouTube') + '">' + SVG_YT + '</a>' +
@@ -796,13 +757,13 @@ function links(v){
     '</div></div>';
 }
 const nombreV = v => v.d1 ? v.d1 + ' & ' + v.d2 : v.nombre || v.titulo;
-/* la línea del listado: el año (si lo hay), el nombre y la duración; pulsarla la pone en el player */
+
 function fila(L, v, i){
   return '<div class="it" role="button" tabindex="0" data-k="' + esc(L.id) + '" data-i="' + i + '" title="' + esc(nombreV(v)) + '">' +
     (v.year ? '<span class="an">' + v.year + '</span>' : '') + '<span class="nm">' + esc(nombreV(v)) + '</span>' +
     (v.duracion != null ? '<span class="du">' + dur(v.duracion) + '</span>' : '') + '</div>';
 }
-/* el detalle, debajo del player: lo de la línea y lo que no cabe en ella */
+
 function detalle(v){
   const top = [v.year, dur(v.duracion)].filter(Boolean), n = nombreV(v);
   const meta = v.info || (v.country ? v.country + (v.cat ? ' · ' + v.cat : '') : '');
@@ -815,14 +776,14 @@ function detalle(v){
     (v.unverified ? '<div class="nt warn">Unverified, name match only</div>' : '') +
     links(v);
 }
-/* crea el enlace del menú y la sección de cada lista; las fichas se pintan al abrirla */
+
 function montaListas(){
   let nav = '', sec = '';
   for (const L of LISTAS) {
     if (!L || !L.id || LMAP[L.id] || document.getElementById('s-' + L.id)) continue;
     LMAP[L.id] = L;
-    L.continuo = true;   // Play all, activado por defecto
-    if (!nav) nav = '<div class="grp">List</div>';   // Summary: Timeline y Active orchestras; List: el resto
+    L.continuo = true;
+    if (!nav) nav = '<div class="grp">List</div>';
     nav += '<a href="#' + esc(L.id) + '" data-s="' + esc(L.id) + '"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICON[L.icono] || ICON.list) + '</svg>' +
       esc(L.titulo) + '<span class="count">' + L.videos.length + '</span></a>';
     sec += '<section class="champs" id="s-' + esc(L.id) + '" data-title="' + esc(L.titulo) + '" hidden>' +
@@ -832,14 +793,14 @@ function montaListas(){
       (L.videos.length > 20 ? '<input class="filter" type="search" placeholder="Filter ' + L.videos.length + ' videos…" aria-label="Filter videos">' : '') + '</div>' +
       '<div class="list"></div></div></div></section>';
   }
-  // Sources: de dónde salen los datos, en una pestaña nueva
+
   nav += '<div class="grp">Sources</div>' +
     '<a href="https://www.todotango.com/" target="_blank" rel="noopener">' + SVG_WEB.replace(/14/g, '16') + 'todotango</a>' +
-    '<a href="https://www.youtube.com/@onlytangos" target="_blank" rel="noopener">' + SVG_YT.replace(/14/g, '16') + 'Only Tango Dancers - OTD</a>';   // el canal de las listas
+    '<a href="https://www.youtube.com/@onlytangos" target="_blank" rel="noopener">' + SVG_YT.replace(/14/g, '16') + 'Only Tango Dancers - OTD</a>';
   $('#nav').insertAdjacentHTML('beforeend', nav);
   $('#listas').innerHTML = sec;
 }
-/* al abrir una lista, empieza a sonar sola: la primera vez, el primer vídeo que lo tenga; al volver, el que sonaba */
+
 function abreLista(id){
   const L = LMAP && LMAP[id];
   if (!L) return;
@@ -849,37 +810,35 @@ function abreLista(id){
   }
   if (L.videos.length) play(id, L.actual ?? Math.max(0, L.videos.findIndex(v => v.vid)), true);
 }
-/* YouTube rechaza los embeds desde file:// (error 153: falta el referrer) */
+
 const LOCAL = location.protocol === 'file:';
-/* abierta como fichero, si el servidor de tangoinfo/ está en marcha (cmd.review/review.py servidor, el de tangoinfo/index.sh k),
-   la misma página por http: así suenan dentro de ella el audio de la cronología y los vídeos de las listas */
+
 const HTTP_LOCAL = 'http://localhost:8770/app.tv/index.htm';
 if (LOCAL && /\/app\.tv\/run\.htm$/.test(location.pathname))
   fetch(HTTP_LOCAL, {mode: 'no-cors', cache: 'no-store'}).then(() => location.replace(HTTP_LOCAL + location.hash), () => {});
 function play(k, i, auto){
   const v = LMAP[k].videos[i], sec = document.getElementById('s-' + k);
-  paraAudio();   // el audio de la cronología, si sonaba
+  paraAudio();
   sec.querySelector('.frame').innerHTML = (v.vid && LOCAL)
     ? '<a class="poster" href="' + esc(ytWatch(v)) + '" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/' + esc(v.vid) + '/hqdefault.jpg" alt=""><span class="play">' + SVG_YT.replace(/14/g, '30') + '</span><span class="hint">Opened as a local file: YouTube does not allow playing here. Click to watch on YouTube.</span></a>'
     : v.vid
-    /* sin los controles de YouTube (controls=0...) y con una tapa encima: el ratón no llega al player,
-       que así no se oscurece ni enseña título ni controles; los controles van debajo (mando) */
+
     ? '<iframe src="https://www.youtube-nocookie.com/embed/' + esc(v.vid) + '?rel=0&controls=0&disablekb=1&fs=0&iv_load_policy=3&playsinline=1&enablejsapi=1&origin=' + encodeURIComponent(location.origin) + (auto ? '&autoplay=1' : '') + '" title="' + esc(v.titulo) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="tapa cubre" data-k="' + esc(k) + '" style="--poster:url(https://i.ytimg.com/vi/' + esc(v.vid) + '/hqdefault.jpg)"><span class="bplay">' + ICO.play + '</span></div>'
     : '<a class="pill" href="' + esc(ytWatch(v)) + '" target="_blank" rel="noopener">' + SVG_YT + ' Search on YouTube</a>';
   sec.querySelectorAll('.list .it').forEach((el, j) => el.classList.toggle('on', j === i));
   sec.querySelector('.detalle').innerHTML = detalle(v);
   LMAP[k].actual = i;
   LMAP[k].info = {};
-  LMAP[k].limpio = false; LMAP[k].desde = 0;   // la foto tapa el vídeo nuevo hasta que suena (pintaMando)
+  LMAP[k].limpio = false; LMAP[k].desde = 0;
   const f = sec.querySelector('.frame iframe');
   const m = sec.querySelector('.mando');
   if (m) m.hidden = !f;
   pintaMando(k);
-  /* el iframe avisa de sus cambios de estado (fin del vídeo) si se le pide con "listening" */
+
   if (f) f.addEventListener('load', () => [0, 500, 1500, 3000].forEach(t => setTimeout(() =>
     f.contentWindow && f.contentWindow.postMessage(JSON.stringify({event: 'listening', id: k, channel: 'widget'}), '*'), t)));
 }
-/* Play all: al acabar un vídeo, el siguiente de los que se ven en la lista (con el filtro, los filtrados); al final, el primero */
+
 function siguiente(k){
   const sec = document.getElementById('s-' + k), cards = [...sec.querySelectorAll('.list .it')];
   const vis = cards.map((el, i) => el.hidden ? -1 : i).filter(i => i >= 0 && LMAP[k].videos[i].vid);
@@ -888,8 +847,7 @@ function siguiente(k){
   play(k, i ?? vis[0], true);
   cards[i ?? vis[0]].scrollIntoView({block: 'nearest', behavior: 'smooth'});
 }
-/* los controles de debajo del player (mando): play/pausa, posición, tiempo, sonido y pantalla completa;
-   mandan órdenes al iframe (postMessage "command") y se pintan con lo que él cuenta (infoDelivery) */
+
 const SVG_C = p => '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' + p + '</svg>';
 const ICO = {
   play: SVG_C('<path d="M7 4.5v15l13-7.5z"/>'),
@@ -908,14 +866,13 @@ function orden(k, func, args){
   const f = document.querySelector('#s-' + k + ' .frame iframe');
   if (f && f.contentWindow) f.contentWindow.postMessage(JSON.stringify({event: 'command', func, args: args || []}), '*');
 }
-const TAPA_MS = 4000;   // lo que la foto sigue tapando el vídeo después de empezar a sonar (YouTube quita su título a los ~3 s)
+const TAPA_MS = 4000;
 function pintaMando(k){
   const m = document.querySelector('#s-' + k + ' .mando'), d = LMAP[k].info || {};
   if (!m) return;
   const suena = d.playerState === 1 || d.playerState === 3;
   m.querySelector('[data-c="play"]').innerHTML = suena ? ICO.pause : ICO.play;
-  /* al cargar, la foto tapa hasta que el vídeo lleva TAPA_MS sonando (antes YouTube enseña título y
-     botones); desde entonces, el vídeo se ve siempre, también en pausa (hasta el siguiente vídeo) */
+
   if (!LMAP[k].limpio) {
     LMAP[k].desde = d.playerState === 1 ? LMAP[k].desde || Date.now() : 0;
     LMAP[k].limpio = !!LMAP[k].desde && Date.now() - LMAP[k].desde >= TAPA_MS;
@@ -941,7 +898,7 @@ window.addEventListener('message', e => {
   if (!/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin)) return;
   let d; try { d = JSON.parse(e.data); } catch { return; }
   const fa = $('#audio iframe');
-  if (fa && e.source === fa.contentWindow) {   // el audio de la cronología: al acabar, se cierra
+  if (fa && e.source === fa.contentWindow) {
     if (!AUD) return;
     if (d.event === 'infoDelivery' && d.info) Object.assign(AUD.info, d.info);
     if (d.event === 'onStateChange') AUD.info.playerState = d.info;
@@ -957,13 +914,13 @@ window.addEventListener('message', e => {
   if (!fin) return;
   {
     if (LMAP[k].continuo && !LMAP[k].avanzando) {
-      LMAP[k].avanzando = true;   /* el fin puede llegar por los dos eventos: un solo salto */
+      LMAP[k].avanzando = true;
       setTimeout(() => { LMAP[k].avanzando = false; }, 1500);
       siguiente(k);
     }
   }
 });
-/* al cambiar de sección, recarga el vídeo oculto sin autoplay para que deje de sonar */
+
 function stopHidden(){
   document.querySelectorAll('section[hidden] .frame iframe').forEach(f => {
     if (f.src.includes('&autoplay=1')) f.src = f.src.replace('&autoplay=1', '');
@@ -986,13 +943,13 @@ document.addEventListener('click', e => {
     if (L.continuo) play(L.id, L.actual ?? 0, true);
   }
 });
-/* con el teclado: Intro o espacio en una barra de la cronología, una ficha del listado o un ritmo, como pulsarlo */
+
 document.addEventListener('keydown', e => {
   if ((e.key !== 'Enter' && e.key !== ' ') || !e.target.matches || !e.target.matches('.bar, .list .it, #rt g[data-i]')) return;
   e.preventDefault();
-  e.target.dispatchEvent(new MouseEvent('click', {bubbles: true}));   // un <g> del SVG no tiene click()
+  e.target.dispatchEvent(new MouseEvent('click', {bubbles: true}));
 });
-/* la barra de posición: mientras se arrastra, solo el tiempo; al soltar, el salto */
+
 document.addEventListener('input', e => {
   if (!e.target.classList.contains('pos')) return;
   const k = e.target.closest('section').id.slice(2);
@@ -1015,9 +972,7 @@ document.addEventListener('input', e => {
     el.hidden = !!q && ![v.nombre, v.info, v.titulo, v.canal, v.country, v.cat, v.year].join(' ').toLowerCase().includes(q);
   });
 });
-/* en GitHub las listas van cifradas (SIS/publicar/cifra.py: datos.cifrados.js, AES-GCM): se descifran
-   con la clave de la url, show/#k=<clave>; como el # cambia al navegar, la clave se guarda en el
-   navegador. En local, sin cifrar: los ficheros de listas/ */
+
 async function descifra(){
   let k = new URLSearchParams(location.hash.slice(1)).get('k');
   try { if (k) localStorage.setItem('showk', k); else k = localStorage.getItem('showk'); } catch (e) {}
@@ -1026,7 +981,7 @@ async function descifra(){
     const datos = bytes(DATOS_CIFRADOS);
     const clave = await crypto.subtle.importKey('raw', bytes((k || '').replace(/-/g, '+').replace(/_/g, '/')), 'AES-GCM', false, ['decrypt']);
     const texto = await crypto.subtle.decrypt({name: 'AES-GCM', iv: datos.slice(0, 12)}, clave, datos.slice(12));
-    (0, eval)(new TextDecoder().decode(texto));   // lista({...}) de cada fichero, en el orden del menú
+    (0, eval)(new TextDecoder().decode(texto));
     return true;
   } catch (e) {
     try { localStorage.removeItem('showk'); } catch (x) {}
@@ -1035,7 +990,6 @@ async function descifra(){
   }
 }
 
-/* carga los ficheros en orden; un fichero que falte no impide montar los demás */
 (async function(){
   const files = typeof DATOS_CIFRADOS == 'undefined' ? window.LISTAS_INDEX || [] : [];
   let n = files.length;
